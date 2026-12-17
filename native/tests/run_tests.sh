@@ -37,3 +37,7 @@ echo "tower leaf list: $O/tower_leaves.txt"
 "$ZIG" c++ -target x86_64-windows-gnu -std=c++20 -O1 -g -Wall -Wextra -I "$HERE/include" -o "$O/test_elements.exe" \
   "$HERE/tests/test_elements.cpp"
 "$O/test_elements.exe"
+# looking back: which parts are hidden, what is written when
+"$ZIG" c++ -target x86_64-windows-gnu -std=c++20 -O1 -g -Wall -Wextra -I "$HERE/include" -o "$O/test_look_back.exe" \
+  "$HERE/tests/test_look_back.cpp"
+"$O/test_look_back.exe"

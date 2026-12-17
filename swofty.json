@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "nick.f1-2026-halo",
   "name": "Project Halo",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "author": "nyannoying",
   "icon": "icons/halo.png",
   "description": "The 2026 F1 world feed's onboard halo for 2026, 2025 and F2 cars, an animated broadcast-style timing tower, the Race Control banner and an optional G-force meter, drawn by F1 25's own HUD. Read from the game itself: no UDP telemetry, no companion app.",
@@ -266,6 +266,86 @@
       "default": true,
       "binds": "native",
       "description": "Tower: rows slide when cars change places and a new best lap fades in. Halo: the gear number ticks, the name ahead rolls over, the aero bars turn and a streak runs out on Overtake. Off: every change shows at once."
+    },
+    {
+      "id": "look_back",
+      "type": "toggle",
+      "label": "Hide HUD when looking back",
+      "default": false,
+      "binds": "native",
+      "description": "While you hold Look Back, the parts of the HUD chosen below disappear, so you see the cars behind you. They are back as soon as you look forward. Driver name tags and proximity arrows stay."
+    },
+    {
+      "id": "look_back_dial",
+      "type": "toggle",
+      "label": "Look back: halo and dial",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the halo, or the game's own dial."
+    },
+    {
+      "id": "look_back_tower",
+      "type": "toggle",
+      "label": "Look back: timing tower",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the timing tower and the lap counter."
+    },
+    {
+      "id": "look_back_lap",
+      "type": "toggle",
+      "label": "Look back: lap time card",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the lap time and the sectors."
+    },
+    {
+      "id": "look_back_map",
+      "type": "toggle",
+      "label": "Look back: track map",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the track map."
+    },
+    {
+      "id": "look_back_mfd",
+      "type": "toggle",
+      "label": "Look back: MFD",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the multi-function display."
+    },
+    {
+      "id": "look_back_mirror",
+      "type": "toggle",
+      "label": "Look back: virtual mirror",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the virtual rear-view mirror."
+    },
+    {
+      "id": "look_back_messages",
+      "type": "toggle",
+      "label": "Look back: messages",
+      "default": false,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide Race Control, flags, the pit lane timer, objectives and the other message panels. Off: you still see a yellow flag while you look back."
+    },
+    {
+      "id": "look_back_car_status",
+      "type": "toggle",
+      "label": "Look back: Car Status",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the Car Status panel of the addon Terminal Damage (0.77.0 or newer)."
+    },
+    {
+      "id": "look_back_turbo",
+      "type": "toggle",
+      "label": "Look back: turbo gauge",
+      "default": true,
+      "binds": "native",
+      "description": "With Hide HUD when looking back: hide the turbo gauge of the addon Spool Up (0.4.0 or newer)."
     }
   ],
   "operations": {

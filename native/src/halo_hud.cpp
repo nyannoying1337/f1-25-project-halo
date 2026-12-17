@@ -24,6 +24,7 @@
 #include "halo_anim.hpp"
 #include "hud_model.hpp"
 #include "leaves.hpp"
+#include "look_back.hpp"
 #include "cards.hpp"
 #include "tower_anim.hpp"
 #include "tower_leaves.hpp"
@@ -31,6 +32,8 @@
 #include "tower_reader.hpp"
 
 #include <algorithm>
+#include <array>
+#include <atomic>
 #include <cmath>
 #include <cstring>
 #include <memory>
@@ -61,6 +64,17 @@ SWOFTY_SETTING(bool, tower_highlight, true);
 SWOFTY_SETTING(std::string_view, tower_gap_mode, "interval");
 SWOFTY_SETTING(int, tower_auto_s, 10);
 SWOFTY_SETTING(bool, tower_animations, true);
+// looking back (look_back.hpp): the feature, then one switch per part; live
+SWOFTY_SETTING(bool, look_back, false);
+SWOFTY_SETTING(bool, look_back_dial, true);
+SWOFTY_SETTING(bool, look_back_tower, true);
+SWOFTY_SETTING(bool, look_back_lap, true);
+SWOFTY_SETTING(bool, look_back_map, true);
+SWOFTY_SETTING(bool, look_back_mfd, true);
+SWOFTY_SETTING(bool, look_back_mirror, true);
+SWOFTY_SETTING(bool, look_back_messages, false);
+SWOFTY_SETTING(bool, look_back_car_status, true);
+SWOFTY_SETTING(bool, look_back_turbo, true);
 
 namespace {
 
@@ -305,6 +319,61 @@ void log_transitions(App &A)
     }
 }
 
+// The first viewport's camera, read after the game has set it: Game_Camera_SetForViewport(cameras, camera, modifiers,
+// viewport) keeps 0x28 bytes per viewport at [cameras+0x98]; the pointer at +0x18 of them leads to the camera's settings,
+// whose name hash is at +0x70 (seen in the game on 1.0.145). What cannot be read is not the rear camera.
+constexpr uintptr_t kViewport0 = 0x98, kCamSettings = 0x18, kCamHash = 0x70;
+std::atomic<bool> g_rear{false};
+uintptr_t (*g_set_camera)(void *, void *, void *, uint32_t) = nullptr;
+// Game_FreeLookCameraModifier_Update(modifier, ...): +0x4c yaw, +0x5c follows the stick, +0x60 the player.
+constexpr uintptr_t kFreeYaw = 0x4c, kFreeFollows = 0x5c, kFreePlayer = 0x60;
+std::atomic<bool> g_turned{false};
+uintptr_t (*g_free_look)(void *, void *, void *, void *) = nullptr;
+bool peek(uintptr_t at, void *out, size_t n)
+{
+    SIZE_T got = 0;
+    return at > 0xffff && ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void *>(at), out, n, &got) && got == n;
+}
+uintptr_t on_set_camera(void *cameras, void *camera, void *modifiers, uint32_t viewport)
+{
+    const uintptr_t r = g_set_camera(cameras, camera, modifiers, viewport);
+    if (viewport == 0) {
+        uintptr_t settings = 0;
+        uint32_t hash = 0;
+        g_rear.store(camera && peek(reinterpret_cast<uintptr_t>(cameras) + kViewport0 + kCamSettings, &settings, sizeof settings) &&
+                         peek(settings + kCamHash, &hash, sizeof hash) && lb::rear_camera(hash),
+                     std::memory_order_relaxed);
+        g_turned.store(false, std::memory_order_relaxed); // another camera: its own free look says so again
+    }
+    return r;
+}
+uintptr_t on_free_look(void *modifier, void *b, void *c, void *d)
+{
+    const uintptr_t r = g_free_look(modifier, b, c, d);
+    // no guard: the game has just read and written these fields itself
+    const auto *m = static_cast<const uint8_t *>(modifier);
+    if (*reinterpret_cast<const int32_t *>(m + kFreePlayer) == 0)
+        g_turned.store(lb::turned_back(m[kFreeFollows] != 0, *reinterpret_cast<const float *>(m + kFreeYaw)),
+                       std::memory_order_relaxed);
+    return r;
+}
+void look_back_frame(double now)
+{
+    static lb::Hider hider;
+    static bool was = false;
+    const bool rear = g_rear.load(std::memory_order_relaxed) || g_turned.load(std::memory_order_relaxed), on = look_back;
+    const std::array<bool, lb::PARTS> parts = {
+        on && look_back_dial,   on && look_back_tower,    on && look_back_lap,        on && look_back_map,  on && look_back_mfd,
+        on && look_back_mirror, on && look_back_messages, on && look_back_car_status, on && look_back_turbo};
+    const int n = hider.update(now, rear, parts,
+                               [](const char *leaf, bool v) { return swofty::hud::set(leaf, v) == swofty::hud::Result::ok; });
+    if (rear != was) {
+        was = rear;
+        if (on)
+            swofty::log("[halo] looking %s: %d HUD parts %s", rear ? "back" : "forward", n, rear ? "hidden" : "shown");
+    }
+}
+
 double qpc_now_us(App &A)
 {
     LARGE_INTEGER t;
@@ -324,6 +393,7 @@ void frame(double dt, void *)
     if (!A.init)
         init(A);
     const double t0 = qpc_now_us(A);
+    look_back_frame(A.wall);
     // what the elements that are on need (elements.hpp); the tower's switch is live
     el::Elements now_on = A.elements;
     now_on.tower = A.tset.enabled;
@@ -551,6 +621,21 @@ void frame(double dt, void *)
     }
 }
 
+// The core takes hooks only while SwoftyAddonInit runs, so not in SWOFTY_ON_LOAD. Each on its own and never a reason to
+// stop: without one the HUD stays as it is when looking back in those views, and the rest of the addon works.
+bool hook_cameras()
+{
+    const SwoftyMixin onboard = {"Game_Camera_SetForViewport", SWOFTY_MIXIN_WRAP, 0, reinterpret_cast<void *>(&on_set_camera),
+                                 reinterpret_cast<void **>(&g_set_camera)};
+    const SwoftyMixin chase = {"Game_FreeLookCameraModifier_Update", SWOFTY_MIXIN_WRAP, 0, reinterpret_cast<void *>(&on_free_look),
+                               reinterpret_cast<void **>(&g_free_look)};
+    if (int m = swofty::api->register_mixins(&onboard, 1); m != 1)
+        swofty::log("[halo] looking back: not seen in the onboard views, the camera switch is not available (%d)", m);
+    if (int m = swofty::api->register_mixins(&chase, 1); m != 1)
+        swofty::log("[halo] looking back: not seen in the chase views, the free look is not available (%d)", m);
+    return true;
+}
+
 } // namespace
 
 SWOFTY_ON_LOAD
@@ -560,4 +645,4 @@ SWOFTY_ON_LOAD
                 swofty::events::name(r), swofty::hud::available() ? "available" : "unavailable");
 }
 
-SWOFTY_ADDON()
+SWOFTY_ADDON(hook_cameras)

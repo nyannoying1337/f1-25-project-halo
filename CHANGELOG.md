@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 beta
+
+### Added
+
+- **Hide HUD when looking back** (off by default): while you hold Look Back, the HUD disappears and you see the cars behind you. One switch per part sets what goes: halo and dial, timing tower, lap time card, track map, MFD, virtual mirror and messages. The Car Status panel of Terminal Damage and the turbo gauge of Spool Up have a switch too. It works in every camera view, and all switches change at once, without a restart.
+
 ## 0.2.5 beta
 
 ### Fixed

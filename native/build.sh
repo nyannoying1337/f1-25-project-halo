@@ -25,6 +25,7 @@ run_test test_gmeter '' src/gmeter.cpp src/hud_model.cpp src/halo_track.cpp
 run_test test_halo_anim ''
 run_test test_cards build src/tower_reader.cpp src/tower_state.cpp
 run_test test_elements ''
+run_test test_look_back ''
 [ "${1:-}" = --tests ] && exit 0
 "$ZIG" "${FLAGS[@]}" -O2 -shared -s -o halo_hud.dll src/halo_hud.cpp src/game_state_f1_25.cpp src/hud_model.cpp \
     src/diag_log.cpp src/halo_track.cpp src/gmeter.cpp src/tower_reader.cpp src/tower_model.cpp src/tower_leaves.cpp \

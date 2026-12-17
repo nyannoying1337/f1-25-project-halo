@@ -44,6 +44,10 @@ rem the element switches and the highlights clip rule
 "%ZIG%" c++ -target x86_64-windows-gnu -std=c++20 -O1 -Wall -Wextra -I include ^
   -o build\test_elements.exe tests\test_elements.cpp || exit /b 1
 build\test_elements.exe || exit /b 1
+rem Hide HUD when looking back
+"%ZIG%" c++ -target x86_64-windows-gnu -std=c++20 -O1 -Wall -Wextra -I include ^
+  -o build\test_look_back.exe tests\test_look_back.cpp || exit /b 1
+build\test_look_back.exe || exit /b 1
 "%ZIG%" c++ -target x86_64-windows-gnu -std=c++20 -O2 -DWIN32_LEAN_AND_MEAN -DNOMINMAX -I include -shared -s ^
   -o halo_hud.dll src\halo_hud.cpp src\game_state_f1_25.cpp src\hud_model.cpp src\diag_log.cpp src\halo_track.cpp ^
   src\gmeter.cpp src\tower_reader.cpp src\tower_model.cpp src\tower_leaves.cpp src\tower_anim.cpp ^
