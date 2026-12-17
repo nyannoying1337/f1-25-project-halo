@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.5 beta
+
+### Fixed
+
+- The Boost light and its streak work again on F1 25 1.0.145: the game moved the value Project Halo reads for them ([#3](https://github.com/nyannoying1337/f1-25-project-halo/issues/3)).
+- The timing tower, the Race Control banner and the lap time card now also replace the game's copies in the single-player and split-screen HUD archives. Before, the launcher warned that the game could show either one.
+
+### Changed
+
+- Needs Swofty Launcher 1.9.57 or newer, the first version that supports F1 25 1.0.145.
+
 ## 0.2.4 beta
 
 Quick fix for the F1 25 update 1.0.145 (Steam). On that version the halo and the timing tower showed no data, because the game's memory layout moved.

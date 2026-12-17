@@ -33,7 +33,10 @@
       "erps": [
         "2025_asset_groups/ui_package/flow_race.erp",
         "2025_asset_groups/ui_package/flow_options.erp",
-        "2025_asset_groups/ui_package/persistent.erp"
+        "2025_asset_groups/ui_package/persistent.erp",
+        "2025_asset_groups/ui_package/screens/hud.erp",
+        "2025_asset_groups/ui_package/screens/hud_player_1.erp",
+        "2025_asset_groups/ui_package/screens/hud_player_2.erp"
       ],
       "source": "erp/tower_scene.erp"
     },
@@ -45,7 +48,10 @@
       "erps": [
         "2025_asset_groups/ui_package/flow_race.erp",
         "2025_asset_groups/ui_package/flow_options.erp",
-        "2025_asset_groups/ui_package/persistent.erp"
+        "2025_asset_groups/ui_package/persistent.erp",
+        "2025_asset_groups/ui_package/screens/hud.erp",
+        "2025_asset_groups/ui_package/screens/hud_player_1.erp",
+        "2025_asset_groups/ui_package/screens/hud_player_2.erp"
       ],
       "source": "erp/banner_scene.erp"
     },
@@ -92,7 +98,8 @@
       "erps": [
         "2025_asset_groups/ui_package/flow_race.erp",
         "2025_asset_groups/ui_package/flow_options.erp",
-        "2025_asset_groups/ui_package/persistent.erp"
+        "2025_asset_groups/ui_package/persistent.erp",
+        "2025_asset_groups/ui_package/screens/hud.erp"
       ],
       "source": "erp/cards_lap.erp"
     },
@@ -116,7 +123,10 @@
       "erps": [
         "2025_asset_groups/ui_package/flow_race.erp",
         "2025_asset_groups/ui_package/flow_options.erp",
-        "2025_asset_groups/ui_package/persistent.erp"
+        "2025_asset_groups/ui_package/persistent.erp",
+        "2025_asset_groups/ui_package/screens/hud.erp",
+        "2025_asset_groups/ui_package/screens/hud_player_1.erp",
+        "2025_asset_groups/ui_package/screens/hud_player_2.erp"
       ],
       "source": "erp/cards_banner.erp"
     },

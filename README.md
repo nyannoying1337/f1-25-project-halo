@@ -42,9 +42,9 @@ Turn the addon off to get the game's own HUD back, or switch off single parts in
 
 ## Requirements
 
-- F1 25 on Steam, build 25251167. After a game update Project Halo stops reading the game until a new version is out: the halo then shows only the values the game gives its own dial (battery, Overtake, Active Aero, your position).
+- F1 25 1.0.145 on Steam (build 26566308). After a game update Project Halo stops reading the game until a new version is out: the halo then shows only the values the game gives its own dial (battery, Overtake, Active Aero, your position).
 - The official 2026 Season Pack.
-- Swofty Launcher 1.8.36 or newer, with Swofty Core 0.1.1 or newer.
+- Swofty Launcher 1.9.57 or newer, with Swofty Core 0.1.1 or newer.
 - Offline sessions.
 
 ## Settings
@@ -120,7 +120,7 @@ In ADDON SETTINGS on the home menu (directly under Career, or F9 / R3), or in th
 
 ## Build
 
-- `.\package.ps1 -NoInstall` runs the tests, builds `native\halo_hud.dll` with [zig](https://ziglang.org) (`winget install zig.zig`) and writes the zip to `dist\`. `native\build.cmd` runs the tests and builds only.
+- `.\package.ps1 -NoInstall` runs the tests, builds `native\halo_hud.dll` with [zig](https://ziglang.org) (`winget install zig.zig`) and writes the zip to `dist\`. `native\build.cmd` runs the tests and builds only. On Linux, `native/build.sh` does the same with zig and wine.
 - The archives in `erp\` are built from the game's own UI archives, so they are not in this repository: take them from a release zip, or rebuild them. Set `SWOFTY_TOOLS` to the Swofty repository's `tools` folder first. The addon is built twice, into two copies of this folder, once per halo layout: `python -I tools/native/build_native.py <folder with the stock archives> <halo sprites dir> <addon dir> <work dir>`, then `python -I tools/tower_native/build_tower.py <folder with the stock archives> <tower sprites dir> <addon dir> <work dir>`, then `python -I tools/cards_native/build_cards.py <folder with the stock archives> <tower sprites dir> <addon dir> <work dir>`; the second copy takes the halo sprites of the Default camera layout. Each step adds to the one before, so run all three again after a halo build. Last, `python -I tools/native/finish_options.py <folder with the stock archives> <first copy> <second copy>` leaves the 14 archives and `erp/halo.json` in the first copy: one archive set per element, each applied only while its setting is on.
 - Graphics: `tools/halo.js` and `tools/tower/tower.js` are the reference drawings. `python -I tools/native/export_sprites.py <halo sprites dir> --r 6` (with `--layout cam` for the Default camera layout) and `python -I tools/tower_native/export_sprites.py <tower sprites dir>` render their sprites with headless Edge or Chrome. The pages need the [Saira](https://fonts.google.com/specimen/Saira) variable font saved as `tools/saira.ttf` (halo) and `tools/tower/saira.ttf` (tower).
 - Icon: `python -I tools/icon/make_icon.py icons/halo.png --chrome <path to msedge.exe or chrome.exe>` draws `icons/halo.png` from `tools/halo.js`, with `tools/tower/saira.ttf`.

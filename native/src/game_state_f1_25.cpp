@@ -100,7 +100,7 @@ constexpr uintptr_t angle = 0xe8; // CarObfFloat, rad                           
 namespace ers {
 constexpr uintptr_t max_deploy = 0x28;  // f32 W (2026: 350e3)                                       KB L2
 constexpr uintptr_t capacity = 0x60;    // f32 J (4e6)                                               KB L2
-constexpr uintptr_t live_lo = 0x19c8, live_hi = 0x1a6c;
+constexpr uintptr_t live_lo = 0x19c8, live_hi = 0x1a70;
 constexpr uintptr_t harvest_lap = 0x19c8; // f32 J harvested by the MGU-K this lap                   KB L2
 constexpr uintptr_t deploy_lap = 0x19d0;  // f32 J deployed this lap                                  KB L2
 constexpr uintptr_t energy = 0x19f0;      // f32 J in the store                                      KB L3
@@ -109,7 +109,7 @@ constexpr uintptr_t harvest_k = 0x1a00;   // f32 W                              
 constexpr uintptr_t harvest_h = 0x1a04;   // f32 W                                                   KB L2
 constexpr uintptr_t deploy = 0x1a14;      // f32 W                                                   KB L2
 constexpr uintptr_t flags = 0x1a60;       // u8[4], meaning unconfirmed (logged only)                 L1
-constexpr uintptr_t mode = 0x1a68;        // i32 0 None, 1 Medium, 2 Overtake, 3 Hotlap              KB L3
+constexpr uintptr_t mode = 0x1a6c;        // i32 0 None, 1 Medium, 2 Overtake, 3 Hotlap (0x1a68 on 1.0.141) KB L3
 } // namespace ers
 
 // VehicleProgressSystem entries (static-validation.md H1/H2; XOR pairs = value ^ key 8 bytes later). Lap

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "suite": "nick.f1-2026-halo",
+  "defaults": {
+    "timeout_s": 420,
+    "addons": ["swofty.core", "nick.f1-2026-halo"]
+  },
+  "tests": [
+    {
+      "id": "reads_a_2026_race",
+      "tags": ["smoke"],
+      "env": { "kind": "benchmark", "track": "bahrain", "laps": 2, "cars": 20, "weather": "clear", "box": "f1_2026" },
+      "steps": [
+        { "wait": { "log": "\\[halo-re\\] live: the halo shows the game's state" }, "timeout_s": 240 },
+        { "wait": { "log": "\\[halo-re\\] [1-9][0-9]+ km/h .* gear [1-8] " }, "timeout_s": 120 },
+        { "wait": { "log": "Boost streaks [1-9]" }, "timeout_s": 200 }
+      ],
+      "assert": [
+        { "log": "game state: .*matches, bindings resolved", "min": 1 },
+        { "log": "kW mode [123] ", "min": 1 },
+        { "log": "addon halo_hud\\.dll dropped", "max": 0 },
+        { "log": "conflict: .*halo_hud", "max": 0 },
+        { "no_crash": true }
+      ]
+    }
+  ]
+}

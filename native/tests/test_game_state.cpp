@@ -130,7 +130,7 @@ static void set_ers(FakeCar &c, float energy, float hk, float dp, int32_t mode)
     put<float>(c.ers, 0x1a00, hk);
     put<float>(c.ers, 0x1a04, 0.f);
     put<float>(c.ers, 0x1a14, dp);
-    put<int32_t>(c.ers, 0x1a68, mode);
+    put<int32_t>(c.ers, 0x1a6c, mode);
 }
 
 struct FakeGame {
